@@ -1,0 +1,210 @@
+{
+  "doctype": "DocType",
+  "name": "COPIER Orden de Servicio",
+  "module": "Servicio Tecnico",
+  "engine": "InnoDB",
+  "field_order": [
+    "recepcion",
+    "cliente",
+    "telefono",
+    "fecha_recepcion",
+    "entrega_estimada",
+    "estado",
+    "garantia",
+    "tipo_ingreso",
+    "orden_original",
+    "cobertura_garantia",
+    "equipo",
+    "tipo_equipo",
+    "marca",
+    "modelo",
+    "numero_serie",
+    "contador_recepcion",
+    "requiere_acceso",
+    "accesorios_recibidos",
+    "inspeccion",
+    "reporte_cliente",
+    "servicios_solicitados",
+    "seguimiento",
+    "eventos",
+    "fecha_entrega"
+  ],
+  "fields": [
+    {
+      "fieldname": "recepcion",
+      "label": "Recepción",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "cliente",
+      "label": "Cliente",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "telefono",
+      "label": "Teléfono de contacto",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "length": 10
+    },
+    {
+      "fieldname": "fecha_recepcion",
+      "label": "Fecha y hora de recepción",
+      "fieldtype": "Datetime",
+      "default": "Now",
+      "reqd": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "entrega_estimada",
+      "label": "Entrega estimada",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "estado",
+      "label": "Estado",
+      "fieldtype": "Select",
+      "default": "Recibido",
+      "read_only": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "no_copy": 1,
+      "options": "Recibido\nEn diagnóstico\nEn espera de autorización\nAutorizado\nEn servicio\nEn pruebas\nEntregado"
+    },
+    {
+      "fieldname": "garantia",
+      "label": "Garantía",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "tipo_ingreso",
+      "label": "Tipo de ingreso",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "default": "Servicio",
+      "in_standard_filter": 1,
+      "options": "Servicio\nReingreso por garantía"
+    },
+    {
+      "fieldname": "orden_original",
+      "label": "Orden original",
+      "fieldtype": "Link",
+      "options": "COPIER Orden de Servicio",
+      "depends_on": "eval:doc.tipo_ingreso === 'Reingreso por garantía'",
+      "mandatory_depends_on": "eval:doc.tipo_ingreso === 'Reingreso por garantía'"
+    },
+    {
+      "fieldname": "cobertura_garantia",
+      "label": "Cobertura de garantía",
+      "fieldtype": "Select",
+      "options": "\nPendiente de revisión\nAceptada\nRechazada",
+      "depends_on": "eval:doc.tipo_ingreso === 'Reingreso por garantía'"
+    },
+    {
+      "fieldname": "equipo",
+      "label": "Equipo",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "tipo_equipo",
+      "label": "Tipo de equipo",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "options": "Desktop/Laptop OEM\nDesktop/Laptop No OEM\nMultifuncional\nOtro"
+    },
+    {
+      "fieldname": "marca",
+      "label": "Marca",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "modelo",
+      "label": "Modelo",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "numero_serie",
+      "label": "Número de serie",
+      "fieldtype": "Data",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "contador_recepcion",
+      "label": "Contador al recibir",
+      "fieldtype": "Int",
+      "non_negative": 1,
+      "depends_on": "eval:doc.tipo_equipo === 'Multifuncional'"
+    },
+    {
+      "fieldname": "requiere_acceso",
+      "label": "Requiere acceso al equipo",
+      "fieldtype": "Check",
+      "print_hide": 1
+    },
+    {
+      "fieldname": "accesorios_recibidos",
+      "label": "Accesorios o piezas recibidas",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "inspeccion",
+      "label": "Inspección visual y de funcionamiento",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "reporte_cliente",
+      "label": "Motivo de ingreso o falla reportada",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "servicios_solicitados",
+      "label": "Servicios solicitados (códigos o descripción)",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "seguimiento",
+      "label": "Bitácora",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "eventos",
+      "label": "Eventos",
+      "fieldtype": "Table",
+      "options": "COPIER Evento de Servicio",
+      "no_copy": 1,
+      "print_hide": 1
+    },
+    {
+      "fieldname": "fecha_entrega",
+      "label": "Fecha y hora de entrega",
+      "fieldtype": "Datetime",
+      "read_only": 1,
+      "no_copy": 1
+    }
+  ],
+  "autoname": "ST-.YYYY.-.#####",
+  "naming_rule": "Expression",
+  "track_changes": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "search_fields": "cliente,numero_serie,marca,modelo",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "permlevel": 0,
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "print": 1,
+      "report": 1
+    }
+  ]
+}

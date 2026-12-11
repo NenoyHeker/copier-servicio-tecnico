@@ -1,0 +1,79 @@
+{
+  "doctype": "DocType",
+  "name": "COPIER Evento de Servicio",
+  "module": "Servicio Tecnico",
+  "engine": "InnoDB",
+  "field_order": [
+    "tipo_evento",
+    "fecha_evento",
+    "responsable",
+    "descripcion_cliente",
+    "nota_interna",
+    "cobro_cliente",
+    "contador_actualizado",
+    "recibido_por",
+    "accesorios_devueltos"
+  ],
+  "fields": [
+    {
+      "fieldname": "tipo_evento",
+      "label": "Tipo de evento",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Actualización\nDiagnóstico\nCotización\nAutorización\nTrabajo realizado\nPruebas\nSalida"
+    },
+    {
+      "fieldname": "fecha_evento",
+      "label": "Fecha y hora",
+      "fieldtype": "Datetime",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "responsable",
+      "label": "Registrado por",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "descripcion_cliente",
+      "label": "Descripción para el cliente",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "nota_interna",
+      "label": "Nota interna",
+      "fieldtype": "Small Text",
+      "print_hide": 1
+    },
+    {
+      "fieldname": "cobro_cliente",
+      "label": "Cobro al cliente (MXN)",
+      "fieldtype": "Currency",
+      "precision": "2",
+      "description": "Importe a cobrar por los servicios de este evento. Este campo no genera una factura ni registra un pago."
+    },
+    {
+      "fieldname": "contador_actualizado",
+      "label": "Contador actualizado",
+      "fieldtype": "Int",
+      "non_negative": 1,
+      "depends_on": "eval:parent.tipo_equipo === 'Multifuncional'"
+    },
+    {
+      "fieldname": "recibido_por",
+      "label": "Persona que recibe el equipo",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.tipo_evento === 'Salida'"
+    },
+    {
+      "fieldname": "accesorios_devueltos",
+      "label": "Accesorios devueltos",
+      "fieldtype": "Small Text",
+      "depends_on": "eval:doc.tipo_evento === 'Salida'"
+    }
+  ],
+  "istable": 1
+}
